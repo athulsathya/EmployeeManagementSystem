@@ -64,3 +64,12 @@ exports.deleteEmployee = async (req, res) => {
     return res.status(400).json({ message: `server error ${err.message}` });
   }
 };
+
+exports.totalEmployee = async (req, res) => {
+  try {
+    const result = await Employee.aggregate([{ $count: "totalEmployees" }]);
+    return res.status(200).json({ message: "success", data: result });
+  } catch (err) {
+    return res.status(400).json({ message: `server error ${err.message}` });
+  }
+};
